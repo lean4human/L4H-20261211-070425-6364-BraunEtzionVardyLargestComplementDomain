@@ -24,6 +24,30 @@
           "value": "这一猜想询问补运算能同时满足直和配对、反转维数、对合和保持子空间距离时，其定义域能够包含的最大子空间数。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition includes the zero and full subspaces, every dimension layer from zero to the ambient dimension, all ordered pairs including equal pairs, and the empty comparison domain. At ambient dimension zero the candidate is the singleton zero subspace and the identity is a complement.",
+        "correspondence": {
+          "conclusion": "The proposed subset admits such a map and the cardinality of every subset admitting one is at most its cardinality. The first conjunct records attainment proved in Theorem Five and the second conjunct states the conjectured comparison.",
+          "correspondence": "The Lean quantification over finite fields and dimensions, submodule lattice, finite-rank distance, dot-product membership predicate, subtype map, four complement conjuncts and finite cardinalities match the original mathematical objects and the maximum assertion.",
+          "definitions": "Section One defines the entire projective space of subspaces and Equation One defines the subspace distance. Definition One specifies a self-map with four simultaneous properties. The standard orthogonal complement on page four and Theorem Five define the particular candidate set on page five.",
+          "hypotheses": "All finite fields of prime-power order and natural ambient dimensions are covered. Each comparison set is an arbitrary set of subspaces, and the comparison map is required to satisfy direct complementation, layer bijectivity, involutivity and isometry.",
+          "reviewer": "site-review-mODgvAKH6SDnTkbAI9-pGJ7CMj6PZbWB5Yk6KelBs0k",
+          "scope": "This is the third open problem of Braun, Etzion and Vardy, and the conjecture on page five is its earlier occurrence in the same work. The first open problem concerns size of binary linear subspace codes and the second concerns a dimension-layer bound in codes containing the ambient space. The later unique indecomposable basis conjecture is another problem.",
+          "source_statement": "Section Two on printed page five conjectures that the proposed orthogonal domain is the largest subset on which a complement can be defined. Section Five on printed page fifteen restates this as the third open problem. The quantitative discussion on page five and the layer cardinality evidence on page six support the maximum cardinality interpretation."
+        },
+        "dependencies": "The target imports Mathlib only. The source mathematical definitions are Section One, Equation One, Definition One, and ordinary perpendicular complementation. No registered Basu and Kashyap result is needed for the formulation. Actual elaboration and proof verification belong to the server and repository CI.",
+        "domains": "A finite field supplies the scalar operations and a finite coordinate type supplies the vector space. The type of its submodules is finite, so all compared subsets are finite and their natural cardinality is the usual size.",
+        "evidence": {
+          "audit_sha256": "866eb59673d9fd6d23fd02ff94b027fc9783acfbdf5c4bd7974c0cec85cf11df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "307b40bc8c5c718a5b550329bd7ebfb5977bce5e240f37a05635fb741922c294"
+        },
+        "nonvacuity": "The candidate always contains the zero subspace. Theorem Five of the source provides a complement on the candidate, so maximization is over a nonempty class of admissible domains. The explicit existence conjunct requires this attainment.",
+        "preparer": "site-publication-57973bcfa44a83404b6d1d8a6bbe05650c0416d6",
+        "reviewer": "site-review-mODgvAKH6SDnTkbAI9-pGJ7CMj6PZbWB5Yk6KelBs0k",
+        "source_sha256": "31ef158932ef87144c5a8444e33df197b7da0e5b4331d6ac0947004308e2cdfe",
+        "target_digest": "f7a706d75fd9cb936f3d71008c142a022e4d161a7d3365382b53a9d712354827"
+      },
       "source": {
         "authors": [
           "Michael Braun",
@@ -36,7 +60,7 @@
         "revision": "57973bcfa44a83404b6d1d8a6bbe05650c0416d6",
         "sha256": "31ef158932ef87144c5a8444e33df197b7da0e5b4331d6ac0947004308e2cdfe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7a706d75fd9cb936f3d71008c142a022e4d161a7d3365382b53a9d712354827"
     }
   }
