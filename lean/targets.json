@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-070425-6364-BraunEtzionVardyLargestComplementDomain",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal P_q(n)$ be the set of all linear subspaces of $\\mathbb F_q^n$. For the standard coordinate dot product, write\n$$\nX^\\perp=\\left\\{y\\in\\mathbb F_q^n:\\sum_{i=1}^n x_i y_i=0\\ \\text{for every }x\\in X\\right\\},\n\\qquad\n\\mathcal V_q(n)=\\{X\\in\\mathcal P_q(n): X\\cap X^\\perp=\\{0\\}\\}.\n$$\nIs it true for every prime power $q$ and every dimension $n$ that $\\mathcal V_q(n)$ has maximum cardinality among subsets of $\\mathcal P_q(n)$ admitting a complement? The conjecture asserts that $\\mathcal V_q(n)$ admits a complement and that $|\\mathcal U|\\leq |\\mathcal V_q(n)|$ for every $\\mathcal U\\subseteq\\mathcal P_q(n)$ admitting a complement. The authors prove that a complement exists on $\\mathcal V_q(n)$ in Theorem Five.",
+          "title": "Braun–Etzion–Vardy conjecture on the largest complement domain",
+          "value": "This conjecture asks for the maximum number of subspaces on which a complement can simultaneously pair direct complements, reverse dimensions, act as an involution and preserve subspace distance."
+        },
+        "zh": {
+          "statement": "记 $\\mathcal P_q(n)$ 为 $\\mathbb F_q^n$ 的所有线性子空间组成的集合。对标准坐标点积，记\n$$\nX^\\perp=\\left\\{y\\in\\mathbb F_q^n:\\ \\text{对每个 }x\\in X,\\ \\sum_{i=1}^n x_i y_i=0\\right\\},\n\\qquad\n\\mathcal V_q(n)=\\{X\\in\\mathcal P_q(n): X\\cap X^\\perp=\\{0\\}\\}.\n$$\n对每个素数幂 $q$ 和每个维数 $n$，$\\mathcal V_q(n)$ 在 $\\mathcal P_q(n)$ 所有可定义补运算的子集中，基数是否达到最大？该猜想断言 $\\mathcal V_q(n)$ 上可定义补运算，且 $\\mathcal P_q(n)$ 的任意可定义补运算的子集 $\\mathcal U$ 都满足 $|\\mathcal U|\\leq|\\mathcal V_q(n)|$。原作者已在第五定理中证明 $\\mathcal V_q(n)$ 上可定义补运算。",
+          "title": "Braun–Etzion–Vardy 关于最大补运算定义域的猜想",
+          "value": "这一猜想询问补运算能同时满足直和配对、反转维数、对合和保持子空间距离时，其定义域能够包含的最大子空间数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael Braun",
+          "Tuvi Etzion",
+          "Alexander Vardy"
+        ],
+        "locator": "Section Five, third open problem, printed page fifteen. The conjecture is also stated in Section Two, printed page five. The definition of complement is on printed page three and the standard orthogonal complement is defined on printed page four.",
+        "path": "README.md",
+        "prior_credit": "Braun, Etzion and Vardy posed the conjecture and proved in Theorem Five that standard orthogonal complementation gives a complement on their proposed domain. Their first proposition gives a bound for the one-dimensional layer over the binary field.",
+        "revision": "57973bcfa44a83404b6d1d8a6bbe05650c0416d6",
+        "sha256": "31ef158932ef87144c5a8444e33df197b7da0e5b4331d6ac0947004308e2cdfe"
+      },
+      "state": "preparing",
+      "target_digest": "f7a706d75fd9cb936f3d71008c142a022e4d161a7d3365382b53a9d712354827"
+    }
+  }
 }
