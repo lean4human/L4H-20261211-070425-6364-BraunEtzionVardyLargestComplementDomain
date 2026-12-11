@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $q$ is any prime power and $n$ is a nonnegative integer.",
+      "id": "ambient-parameters",
+      "lean_fragment": "∀ (F : Type) [Field F] [Finite F] (n : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal P_q(n)$ be the set of all linear subspaces of $\\mathbb F_q^n$.",
+      "id": "ambient-subspaces",
+      "lean_fragment": "let ProjectiveSpace := Submodule F (Fin n → F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nX^\\perp=\\left\\{y\\in\\mathbb F_q^n:\\sum_{i=1}^n x_i y_i=0\\ \\text{for every }x\\in X\\right\\},\n\\qquad\n\\mathcal V_q(n)=\\{X\\in\\mathcal P_q(n): X\\cap X^\\perp=\\{0\\}\\}.\n$$",
+      "id": "orthogonal-domain",
+      "lean_fragment": "let orthogonalDomain : Set ProjectiveSpace :=\n      {X | ∀ y : Fin n → F, y ∈ X →\n        (∀ x : Fin n → F, x ∈ X → Finset.sum Finset.univ (fun i : Fin n => x i * y i) = 0) →\n        y = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d_S(X,Y)=\\dim X+\\dim Y-2\\dim(X\\cap Y)$ for the subspace distance",
+      "id": "distance",
+      "lean_fragment": "let rank : ProjectiveSpace → ℕ := fun X => Module.finrank F ↥X\n    let distance : ProjectiveSpace → ProjectiveSpace → ℤ := fun X Y =>\n      (rank X : ℤ) + (rank Y : ℤ) - 2 * (rank (X ⊓ Y) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complement on $\\mathcal U$ is a function $f:\\mathcal U\\to\\mathcal U$ satisfying all four conditions.",
+      "id": "self-map",
+      "lean_fragment": "let isComplement : (U : Set ProjectiveSpace) → (↥U → ↥U) → Prop :=\n      fun U f =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $X\\cap f(X)=\\{0\\}$ and $X+f(X)=\\mathbb F_q^n$ for every $X\\in\\mathcal U$.",
+      "id": "direct-complement",
+      "lean_fragment": "(∀ X : ↥U, X.val ⊓ (f X).val = ⊥ ∧ X.val ⊔ (f X).val = ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every integer $0\\leq k\\leq n$, the restriction of $f$ is a bijection from $\\mathcal U_k$ onto $\\mathcal U_{n-k}$.",
+      "id": "dimension-layer-bijection",
+      "lean_fragment": "(∀ k : ℕ, k ≤ n →\n          Set.BijOn f {X : ↥U | rank X.val = k} {X : ↥U | rank X.val = n - k})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. $f(f(X))=X$ for every $X\\in\\mathcal U$.",
+      "id": "involution",
+      "lean_fragment": "(∀ X : ↥U, f (f X) = X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. $d_S(f(X),f(Y))=d_S(X,Y)$ for every $X,Y\\in\\mathcal U$.",
+      "id": "isometry",
+      "lean_fragment": "(∀ X Y : ↥U, distance X.val Y.val = distance (f X).val (f Y).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $\\mathcal V_q(n)$ admits a complement",
+      "id": "attainment",
+      "lean_fragment": "(∃ f : ↥orthogonalDomain → ↥orthogonalDomain, isComplement orthogonalDomain f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|\\mathcal U|\\leq |\\mathcal V_q(n)|$ for every $\\mathcal U\\subseteq\\mathcal P_q(n)$ admitting a complement.",
+      "id": "maximum-cardinality",
+      "lean_fragment": "(∀ (U : Set ProjectiveSpace) (f : ↥U → ↥U),\n        isComplement U f → Nat.card ↥U ≤ Nat.card ↥orthogonalDomain)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-57973bcfa44a83404b6d1d8a6bbe05650c0416d6",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the proposed domain using the standard coordinate bilinear form and express all four properties of complementation. The target asserts that the proposed domain admits a complement and bounds the cardinality of every domain admitting one.",
+      "credit": "Michael Braun, Tuvi Etzion and Alexander Vardy posed the conjecture in their first arXiv version in 2011. Their fifth theorem proves attainability by orthogonal complementation. Their first proposition bounds the one dimensional layer over the binary field. The third open problem asks for the full maximality assertion.",
+      "motivation": "The projective space of a finite coordinate vector space carries a subspace distance. Finding the largest domain where a complement preserves that distance while pairing direct complements and reversing dimensions is a natural finite geometry and coding theory problem.",
+      "statement": "Let $\\mathcal P_q(n)$ be the set of all linear subspaces of $\\mathbb F_q^n$. For the standard coordinate dot product, write\n$$\nX^\\perp=\\left\\{y\\in\\mathbb F_q^n:\\sum_{i=1}^n x_i y_i=0\\ \\text{for every }x\\in X\\right\\},\n\\qquad\n\\mathcal V_q(n)=\\{X\\in\\mathcal P_q(n): X\\cap X^\\perp=\\{0\\}\\}.\n$$\nIs it true for every prime power $q$ and every dimension $n$ that $\\mathcal V_q(n)$ has maximum cardinality among subsets of $\\mathcal P_q(n)$ admitting a complement? The conjecture asserts that $\\mathcal V_q(n)$ admits a complement and that $|\\mathcal U|\\leq |\\mathcal V_q(n)|$ for every $\\mathcal U\\subseteq\\mathcal P_q(n)$ admitting a complement. The authors prove that a complement exists on $\\mathcal V_q(n)$ in Theorem Five.",
+      "title": "Braun–Etzion–Vardy conjecture on the largest complement domain"
+    },
+    "zh": {
+      "contribution": "使用标准坐标双线性形式定义原作者提出的候选集合，完整形式化补运算的四项性质，并同时陈述候选集合上的补运算存在性及所有允许补运算的集合的基数上界。",
+      "credit": "Michael Braun、Tuvi Etzion 和 Alexander Vardy 在二〇一一年 arXiv 第一版中提出该猜想。其第五定理证明标准正交补在候选集合上给出补运算，首个命题给出二元域上一维层的上界。第五节第三个开放问题要求完整的最大基数断言。",
+      "motivation": "有限域上的坐标向量空间所含全部子空间具有自然的子空间距离。寻找能够同时满足直和配对、反转维数、对合以及保持距离的补运算的最大定义域，是有限几何与编码理论中的问题。",
+      "statement": "记 $\\mathcal P_q(n)$ 为 $\\mathbb F_q^n$ 的所有线性子空间组成的集合。对标准坐标点积，记\n$$\nX^\\perp=\\left\\{y\\in\\mathbb F_q^n:\\ \\text{对每个 }x\\in X,\\ \\sum_{i=1}^n x_i y_i=0\\right\\},\n\\qquad\n\\mathcal V_q(n)=\\{X\\in\\mathcal P_q(n): X\\cap X^\\perp=\\{0\\}\\}.\n$$\n对每个素数幂 $q$ 和每个维数 $n$，$\\mathcal V_q(n)$ 在 $\\mathcal P_q(n)$ 所有可定义补运算的子集中，基数是否达到最大？该猜想断言 $\\mathcal V_q(n)$ 上可定义补运算，且 $\\mathcal P_q(n)$ 的任意可定义补运算的子集 $\\mathcal U$ 都满足 $|\\mathcal U|\\leq|\\mathcal V_q(n)|$。原作者已在第五定理中证明 $\\mathcal V_q(n)$ 上可定义补运算。",
+      "title": "Braun–Etzion–Vardy 关于最大补运算定义域的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070425-6364-BraunEtzionVardyLargestComplementDomain",
+  "review_scope": {
+    "boundary_cases": "The definition includes the zero and full subspaces, every dimension layer from zero to the ambient dimension, all ordered pairs including equal pairs, and the empty comparison domain. At ambient dimension zero the candidate is the singleton zero subspace and the identity is a complement.",
+    "correspondence": {
+      "conclusion": "The proposed subset admits such a map and the cardinality of every subset admitting one is at most its cardinality. The first conjunct records attainment proved in Theorem Five and the second conjunct states the conjectured comparison.",
+      "correspondence": "The Lean quantification over finite fields and dimensions, submodule lattice, finite-rank distance, dot-product membership predicate, subtype map, four complement conjuncts and finite cardinalities match the original mathematical objects and the maximum assertion.",
+      "definitions": "Section One defines the entire projective space of subspaces and Equation One defines the subspace distance. Definition One specifies a self-map with four simultaneous properties. The standard orthogonal complement on page four and Theorem Five define the particular candidate set on page five.",
+      "hypotheses": "All finite fields of prime-power order and natural ambient dimensions are covered. Each comparison set is an arbitrary set of subspaces, and the comparison map is required to satisfy direct complementation, layer bijectivity, involutivity and isometry.",
+      "reviewer": "site-review-mODgvAKH6SDnTkbAI9-pGJ7CMj6PZbWB5Yk6KelBs0k",
+      "scope": "This is the third open problem of Braun, Etzion and Vardy, and the conjecture on page five is its earlier occurrence in the same work. The first open problem concerns size of binary linear subspace codes and the second concerns a dimension-layer bound in codes containing the ambient space. The later unique indecomposable basis conjecture is another problem.",
+      "source_statement": "Section Two on printed page five conjectures that the proposed orthogonal domain is the largest subset on which a complement can be defined. Section Five on printed page fifteen restates this as the third open problem. The quantitative discussion on page five and the layer cardinality evidence on page six support the maximum cardinality interpretation."
+    },
+    "dependencies": "The target imports Mathlib only. The source mathematical definitions are Section One, Equation One, Definition One, and ordinary perpendicular complementation. No registered Basu and Kashyap result is needed for the formulation. Actual elaboration and proof verification belong to the server and repository CI.",
+    "domains": "A finite field supplies the scalar operations and a finite coordinate type supplies the vector space. The type of its submodules is finite, so all compared subsets are finite and their natural cardinality is the usual size.",
+    "nonvacuity": "The candidate always contains the zero subspace. Theorem Five of the source provides a complement on the candidate, so maximization is over a nonempty class of admissible domains. The explicit existence conjunct requires this attainment.",
+    "preparer": "site-publication-57973bcfa44a83404b6d1d8a6bbe05650c0416d6",
+    "reviewer": "site-review-mODgvAKH6SDnTkbAI9-pGJ7CMj6PZbWB5Yk6KelBs0k",
+    "source_sha256": "31ef158932ef87144c5a8444e33df197b7da0e5b4331d6ac0947004308e2cdfe",
+    "target_digest": "f7a706d75fd9cb936f3d71008c142a022e4d161a7d3365382b53a9d712354827"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Braun",
+      "Tuvi Etzion",
+      "Alexander Vardy"
+    ],
+    "locator": "Section Five, third open problem, printed page fifteen. The conjecture is also stated in Section Two, printed page five. The definition of complement is on printed page three and the standard orthogonal complement is defined on printed page four.",
+    "path": "README.md",
+    "prior_credit": "Braun, Etzion and Vardy posed the conjecture and proved in Theorem Five that standard orthogonal complementation gives a complement on their proposed domain. Their first proposition gives a bound for the one-dimensional layer over the binary field.",
+    "revision": "57973bcfa44a83404b6d1d8a6bbe05650c0416d6",
+    "sha256": "31ef158932ef87144c5a8444e33df197b7da0e5b4331d6ac0947004308e2cdfe"
+  },
+  "source_digest": "31ef158932ef87144c5a8444e33df197b7da0e5b4331d6ac0947004308e2cdfe",
+  "sources": {
+    "README.md": {
+      "sha256": "31ef158932ef87144c5a8444e33df197b7da0e5b4331d6ac0947004308e2cdfe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Finite F] (n : ℕ),\n    let ProjectiveSpace := Submodule F (Fin n → F)\n    let rank : ProjectiveSpace → ℕ := fun X => Module.finrank F ↥X\n    let distance : ProjectiveSpace → ProjectiveSpace → ℤ := fun X Y =>\n      (rank X : ℤ) + (rank Y : ℤ) - 2 * (rank (X ⊓ Y) : ℤ)\n    let orthogonalDomain : Set ProjectiveSpace :=\n      {X | ∀ y : Fin n → F, y ∈ X →\n        (∀ x : Fin n → F, x ∈ X → Finset.sum Finset.univ (fun i : Fin n => x i * y i) = 0) →\n        y = 0}\n    let isComplement : (U : Set ProjectiveSpace) → (↥U → ↥U) → Prop :=\n      fun U f =>\n        (∀ X : ↥U, X.val ⊓ (f X).val = ⊥ ∧ X.val ⊔ (f X).val = ⊤) ∧\n        (∀ k : ℕ, k ≤ n →\n          Set.BijOn f {X : ↥U | rank X.val = k} {X : ↥U | rank X.val = n - k}) ∧\n        (∀ X : ↥U, f (f X) = X) ∧\n        (∀ X Y : ↥U, distance X.val Y.val = distance (f X).val (f Y).val)\n    (∃ f : ↥orthogonalDomain → ↥orthogonalDomain, isComplement orthogonalDomain f) ∧\n      (∀ (U : Set ProjectiveSpace) (f : ↥U → ↥U),\n        isComplement U f → Nat.card ↥U ≤ Nat.card ↥orthogonalDomain)\n",
+    "state": "preparing",
+    "target_digest": "f7a706d75fd9cb936f3d71008c142a022e4d161a7d3365382b53a9d712354827"
+  },
+  "target_id": "proposition"
+}
